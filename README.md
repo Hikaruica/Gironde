@@ -1,4 +1,4 @@
-# Exposition au risque d'inondation dans la métropole bordelaise
+# Exposition au risque d'inondation en Gironde
 
 Analyse spatiale avec PostgreSQL/PostGIS et QGIS, à partir de données publiques (IGN, Géorisques, INSEE, Copernicus).
 
@@ -15,15 +15,15 @@ Analyse spatiale avec PostgreSQL/PostGIS et QGIS, à partir de données publique
 
 ## Question
 
-Quelle part des bâtiments, quels établissements sensibles et combien d'habitants se trouvent en zone inondable dans trois communes de la métropole bordelaise ? Ces zones sont-elles plutôt végétalisées ou imperméabilisées ?
+Quelle part des bâtiments, quels établissements sensibles et combien d'habitants se trouvent en zone inondable dans trois communes de Gironde, Bordeaux, Pauillac et Pessac ? Ces zones sont-elles plutôt végétalisées ou imperméabilisées ?
 
 ## Zone d'étude
 
 | Commune | Code INSEE |
 | --- | --- |
 | Bordeaux | 33063 |
-| <!-- commune 2 --> | |
-| <!-- commune 3 --> | |
+| Pauillac | 33314 |
+| Pessac | 33318 |
 
 ## Données
 
@@ -56,9 +56,9 @@ Le détail de chaque étape est dans [`docs/methode.md`](docs/methode.md).
 
 | Commune | Bâtiments | En zone PPRI | Part exposée |
 | --- | --- | --- | --- |
-| Bordeaux | | 15 455 | |
-| | | | |
-| | | | |
+| Bordeaux | | | |
+| Pauillac | | | |
+| Pessac | | | |
 
 ## Cartes
 
@@ -72,7 +72,7 @@ Le détail de chaque étape est dans [`docs/methode.md`](docs/methode.md).
 
 Il faut PostgreSQL avec PostGIS, et QGIS (pour l'outil ogr2ogr).
 
-1. Copier `scripts/parametres.exemple.ps1` en `scripts/parametres.ps1` et indiquer les codes INSEE voulus.
+1. Indiquer les codes INSEE voulus dans `parametres.ps1`.
 2. Lancer `scripts/1_telecharger.ps1`, puis `scripts/2_charger.ps1`.
 3. Exécuter les requêtes du dossier [`sql`](sql/) dans l'ordre de leur numéro.
 
@@ -81,6 +81,7 @@ Il faut PostgreSQL avec PostGIS, et QGIS (pour l'outil ogr2ogr).
 ```
 inondations-gironde-postgis/
 ├── README.md        présentation du projet
+├── parametres.ps1   les communes étudiées et le nom de la base
 ├── docs/            méthode détaillée
 ├── sql/             requêtes d'analyse, numérotées dans l'ordre
 ├── scripts/         téléchargement et chargement des données
