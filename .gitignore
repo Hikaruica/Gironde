@@ -1,0 +1,15 @@
+# Données téléchargées (trop lourdes, et récupérables avec les scripts)
+donnees/*
+!donnees/README.md
+
+# Mots de passe et réglages personnels, à ne JAMAIS publier
+mot_de_passe.txt
+pgpass.conf
+scripts/parametres.ps1
+
+# Fichiers temporaires de QGIS et de Windows
+*.qgs~
+*.qgz~
+*.aux.xml
+Thumbs.db
+desktop.ini
