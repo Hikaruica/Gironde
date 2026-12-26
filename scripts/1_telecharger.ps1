@@ -25,7 +25,9 @@ foreach ($insee in $CodesInsee) {
 
     # Arretes de catastrophe naturelle (API Georisques)
     Get-Fichier "https://georisques.gouv.fr/api/v1/gaspar/catnat?code_insee=$insee&page=1&page_size=500" "$donnees\catnat.json"
-    $catnat = [IO.File]::ReadAllText("$donnees\catnat.json") | ConvertFrom-Json
+    $texteCatnat = [IO.File]::ReadAllText("$donnees\catnat.json")
+    if ($texteCatnat.TrimStart().StartsWith('<')) { throw 'Georisques a renvoye une page web au lieu des donnees : le site est sans doute ferme ou en panne. Reessaie plus tard.' }
+    $catnat = $texteCatnat | ConvertFrom-Json
     if ($catnat.total_pages -gt 1) { throw "La liste CatNat de $insee tient sur plusieurs pages, le script doit etre adapte" }
 
     # Rectangle qui entoure la commune, calcule a partir de son contour, en latitude puis longitude
