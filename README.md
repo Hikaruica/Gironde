@@ -2,16 +2,20 @@
 
 Analyse spatiale avec PostgreSQL/PostGIS et QGIS, à partir de données publiques (IGN, Géorisques, INSEE, Copernicus).
 
-> Projet en cours de réalisation (décembre 2026 – janvier 2027).
+> Projet en cours de réalisation (décembre 2026 – janvier 2027). Les données seront chargées le 29 décembre, Géorisques étant fermé pendant les fêtes.
 
 ## En une phrase
 
 <!-- À écrire toi-même à la fin, quand tu as les résultats. Exemple de forme, avec tes vrais chiffres -->
-<!-- « Dans trois communes de la métropole bordelaise, X % des bâtiments et N établissements sensibles se trouvent en zone inondable. » -->
+<!-- « Dans trois communes de Gironde, X % des bâtiments et N établissements sensibles se trouvent en zone inondable. » -->
 
 ## Contexte
 
-<!-- À écrire toi-même en 3 ou 4 phrases. Pourquoi est-ce important de connaître les bâtiments exposés au risque d'inondation ? Qui a besoin de cette information (commune, préfecture, assureurs, habitants) ? -->
+L'inondation est le risque naturel le plus répandu en France. En Gironde, il prend deux formes, les crues de la Garonne et de la Dordogne renforcées par la marée, et la submersion marine le long de l'estuaire, comme lors de la tempête Xynthia en février 2010.
+
+Pour limiter les dégâts, l'État délimite des zones inondables. Le **PPRI** (plan de prévention du risque inondation) est un document réglementaire qui fixe ce qu'on a le droit de construire dans ces zones. Le **TRI** (territoire à risque important d'inondation) cartographie plusieurs scénarios de crue, du plus fréquent au plus rare.
+
+Savoir combien de bâtiments, quels établissements et combien d'habitants se trouvent dans ces zones sert à préparer la gestion de crise (évacuation, plan communal de sauvegarde), à orienter l'urbanisme et à mesurer l'exposition des assurés.
 
 ## Question
 
@@ -19,11 +23,15 @@ Quelle part des bâtiments, quels établissements sensibles et combien d'habitan
 
 ## Zone d'étude
 
-| Commune | Code INSEE |
-| --- | --- |
-| Bordeaux | 33063 |
-| Pauillac | 33314 |
-| Pessac | 33318 |
+Les trois communes ont été choisies pour comparer trois situations différentes face au risque.
+
+| Commune | Code INSEE | Pourquoi elle |
+| --- | --- | --- |
+| Bordeaux | 33063 | grande ville dense, traversée par la Garonne, avec de nombreux bâtiments en zone inondable |
+| Pauillac | 33314 | commune viticole du Médoc au bord de l'estuaire, exposée aux crues et à la submersion marine |
+| Pessac | 33318 | commune de l'agglomération située à l'intérieur des terres, loin du fleuve, qui sert de point de comparaison |
+
+L'hypothèse de départ est que l'exposition dépend surtout de la distance au fleuve et à l'estuaire, plus que de la taille de la commune. La présence d'un PPRI à Pessac reste à vérifier au moment du téléchargement des données. Si la commune n'en a pas, elle sera remplacée par une autre commune de l'intérieur.
 
 ## Données
 
